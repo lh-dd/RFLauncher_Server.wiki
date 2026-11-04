@@ -42,3 +42,24 @@ Create a new incremental folder example, "Launcher703", and place your updated R
 Update the /config.json "MainLauncher" "Version": 703,
 
 Then restart the RFLauncher_Server
+
+
+**Additional Info:**
+
+The RF client launcher sends specific requests in a specific order/timing.
+
+RFLauncher_Server validates these requests before granting temporary client patching access and whitelisting the client IP for access to the loginserver and zoneserver.
+
+A maximum of 2000 IPs can be whitelisted at any given time. When a user reconnects through the launcher, the existing whitelist duration is refreshed.
+
+During a rule refresh, the original rule is deleted. This is intentional to disconnect multiboxers.
+
+**Optional:**
+
+You can change the default patch urls to act as a simple version check and take action if the wrong urls are requested, in the wrong order or wrong timing.
+
+example;
+
+update.dll > asd111.111
+
+LPServerInfo.Dat > xQ7mP2vL.aaa
